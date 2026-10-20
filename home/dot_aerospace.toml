@@ -9,7 +9,9 @@ after-startup-command = [
   'exec-and-forget sleep 3; for ws in $(/opt/homebrew/bin/aerospace list-workspaces --all); do /opt/homebrew/bin/aerospace flatten-workspace-tree --workspace "$ws"; /opt/homebrew/bin/aerospace layout --workspace "$ws" --root v_accordion; done'
 ]
 
-accordion-padding = 6
+# No peeking edges: with padding > 0 the stacked windows stick out at the top and
+# bottom, and clicking there focuses a hidden window.
+accordion-padding = 0
 default-root-container-layout = 'accordion'
 default-root-container-orientation = 'vertical'
 
@@ -131,3 +133,4 @@ ctrl-alt-shift-cmd-f = 'layout floating tiling'
 
 # Re-normalize the focused workspace to a flat vertical accordion.
 ctrl-alt-shift-cmd-r = ['flatten-workspace-tree', 'layout v_accordion']
+
