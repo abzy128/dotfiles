@@ -66,10 +66,7 @@ try {
       JSON.parse(tree['.config/karabiner/karabiner.json'].contents);
       absent(tree, '.config/karabiner/automatic_backups');
       assert(tree['.aerospace.toml']);
-      assert(tree['.config/aerospace/scripts/chatgpt-popout']);
-      assert(tree['.config/aerospace/scripts/popout-window.swift']);
-      absent(tree, '.config/aerospace/scripts/popout-window');
-      absent(tree, '.config/aerospace/scripts/popout-last-run.log');
+      absent(tree, '.config/aerospace');
     } else {
       absent(tree, '.config/karabiner');
       absent(tree, '.aerospace.toml');
