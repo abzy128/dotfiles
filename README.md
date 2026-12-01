@@ -139,6 +139,18 @@ The macOS-only `karabiner` feature, enabled on `abzy-m5`, manages
 `~/.config/karabiner/karabiner.json`: Caps Lock acts as Hyper when held and
 Escape when tapped, with Fn/Control swapped. Automatic backups remain local and untracked.
 
+The macOS-only `rex` feature, enabled on `abzy-m5`, manages
+`~/.config/rex/init.lua`: Rex key bindings (tabs, sessions, and a
+go-to-session-by-number action). Run `rex config reload` after applying.
+
+The macOS-only `omniwm` feature, enabled on `abzy-m5`, manages
+`~/.config/omniwm/settings.toml` and the shell profile
+`~/.config/omniwm/shell/shell.toml`. OmniWM rewrites `settings.toml` when
+settings change in the app, so it stays a plain file: capture app-side edits
+with `chezmoi re-add ~/.config/omniwm/settings.toml`. The bundled
+`shell/default/` tree, `omniwm.d.luau` and `.luaurc` are installed by OmniWM
+and stay unmanaged.
+
 Lazygit is enabled on all hosts. Edit the shared plain file at
 `home/dot_config/lazygit/config.yml`; macOS and Windows include that content
 without symlinks. The default destinations are:

@@ -67,10 +67,16 @@ try {
       absent(tree, '.config/karabiner/automatic_backups');
       assert(tree['.aerospace.toml']);
       absent(tree, '.config/aerospace');
+      assert(tree['.config/rex/init.lua']);
+      assert(tree['.config/omniwm/settings.toml']);
+      assert(tree['.config/omniwm/shell/shell.toml']);
+      absent(tree, '.config/omniwm/shell/default');
     } else {
       absent(tree, '.config/karabiner');
       absent(tree, '.aerospace.toml');
       absent(tree, '.config/aerospace');
+      absent(tree, '.config/rex');
+      absent(tree, '.config/omniwm');
     }
     assert.equal(tree[`${lazygitPaths[platform]}/config.yml`]?.contents, lazygitConfig, `${host}: shared Lazygit config`);
     for (const [os, prefix] of Object.entries(lazygitPaths)) {

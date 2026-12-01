@@ -73,6 +73,8 @@ gitOwner = "home-manager"
 [hosts.abzy-m5.features]
 aerospace = true
 karabiner = true
+omniwm = true
+rex = true
 
 [hosts.abzy-rog]
 type = "workstation"
