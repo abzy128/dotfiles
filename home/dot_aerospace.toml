@@ -133,4 +133,3 @@ ctrl-alt-shift-cmd-f = 'layout floating tiling'
 
 # Re-normalize the focused workspace to a flat vertical accordion.
 ctrl-alt-shift-cmd-r = ['flatten-workspace-tree', 'layout v_accordion']
-
