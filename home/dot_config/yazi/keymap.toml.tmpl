@@ -1,0 +1,15 @@
+{{ if eq .chezmoi.os "darwin" -}}
+# Yank also puts the files on the macOS pasteboard as file references, so
+# Cmd+V pastes the files themselves in GUI apps (Finder, Telegram, ...).
+# The short delay lets the pasteboard take the data before osascript exits;
+# without it the copy is intermittently lost.
+[[mgr.prepend_keymap]]
+on = "y"
+run = [
+  "yank",
+  '''shell -- osascript -l JavaScript -e 'ObjC.import("AppKit"); function run(argv) { const pb = $.NSPasteboard.generalPasteboard; pb.clearContents; pb.writeObjects($(argv.map(p => $.NSURL.fileURLWithPath(p)))); delay(0.2); }' %s >/dev/null''',
+]
+desc = "Yank selected files (copy), also to the system clipboard"
+{{- else -}}
+# TODO: Add a Wayland file-copy (wl-copy --type text/uri-list) binding once verified.
+{{- end }}
