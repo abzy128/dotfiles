@@ -33,6 +33,9 @@ hl.config({
 	misc = {
 		force_default_wallpaper = -1,
 		disable_hyprland_logo = true,
+		-- Adaptive sync only for fullscreen windows (games, video). Desktop-wide
+		-- VRR flickers on NVIDIA. Monitors without VRR ignore it.
+		vrr = 2,
 	},
 	xwayland = {
 		force_zero_scaling = true,
