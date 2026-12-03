@@ -1,55 +1,95 @@
-# Noctalia 5 shell config, translated by hand from the noctalia-shell 4
-# settings.json used on bts-n0298 (v5 can't import the v4 JSON). Only values
-# that differ from v5's defaults are here; `noctalia config export full` shows
-# the rest. Changes made in the Settings window go to
-# ~/.local/state/noctalia/settings.toml and override this file.
+# Noctalia 5 shell config, taken from the Settings-window overrides used on
+# bts-n0298 (~/.local/state/noctalia/settings.toml there, 2026-11-04). Only
+# values that differ from noctalia's defaults; `noctalia config export full`
+# shows the rest.
+#
+# The Settings window writes to ~/.local/state/noctalia/settings.toml, which
+# overrides this file. Keep machine-specific things there: wallpaper,
+# per-output lock screen widgets.
 
 [theme]
-source = "builtin"
 builtin = "Kanagawa"
-mode = "dark"
+community_palette = "Kanagawa Dragon"
+
+    # Generated colour files for GTK, Qt (qt6ct), cava, rofi and hyprtoolkit.
+    # No Ghostty: its template rewrites `theme =` in the dotfiles' Ghostty
+    # config, which already uses Kanagawa Wave.
+    [theme.templates]
+    builtin_ids = [ "cava", "gtk3", "gtk4", "qt" ]
+    community_ids = [ "pi-agent", "rofi", "hyprtoolkit" ]
+
+[bar.default]
+start = [ "launcher", "workspaces" ]
+end = [ "keyboard_layout", "media", "tray", "notifications", "clipboard", "network", "volume", "battery", "control-center" ]
+font_family = "Noto Sans"
+margin_edge = 0
+margin_ends = 0
+radius = 0
+scale = 0.9
+thickness = 30
+
+[widget.keyboard_layout]
+hide_when_single_layout = true
+show_glyph = false
+
+[widget.media]
+album_art_only = true
+hide_when_no_media = true
 
 [shell]
 avatar_path = "/home/abzy/Pictures/profile-picture.png"
-font_family = "Noto Sans"
 
-# v4's "simple" bar: full width on the top edge, square, slightly translucent.
-[bar.default]
-start = [ "workspaces", "caffeine", "launcher", "cpu", "temp", "ram", "active_window", "media" ]
-center = [ "clock_full" ]
-end = [ "keyboard_layout", "tray", "notifications", "battery", "volume", "brightness", "control-center" ]
-background_opacity = 0.93
-concave_edge_corners = false
-margin_ends = 0
-radius = 0
-radius_bottom_left = 0
-radius_bottom_right = 0
-radius_top_left = 0
-radius_top_right = 0
+    [shell.animation]
+    speed = 1.25
 
-[widget.clock_full]
-type = "clock"
-format = "{:%H:%M %a, %b %d}"
+    [shell.keyboard_layout.custom_labels]
+    "English (US)" = "EN"
+    Kazakh = "KZ"
+    Russian = "RU"
 
-[widget.active_window]
-max_length = 145.0
+    [shell.launcher]
+    categories = false
+    compact = true
 
-[widget.media]
-max_length = 145.0
+    [shell.screenshot]
+    directory = "/home/abzy/Pictures/screenshots"
 
-[control_center.calendar]
-show_week_numbers = true
+# Noctalia owns idle: lock after 5 minutes, screens off after 10. Apps that
+# inhibit idle or the screensaver (video, games) suspend both.
+[idle]
+pre_action_fade_seconds = 10
+
+    [idle.behavior.lock]
+    enabled = true
+    timeout = 300.0
+
+    [idle.behavior.screen-off]
+    enabled = true
+    timeout = 600.0
+
+[hot_corners]
+enabled = true
+delay_ms = 250
+
+    [hot_corners.top_right]
+    action = "window_switcher"
+
+[dock]
+auto_hide = true
+icon_size = 32
+reserve_space = false
 
 [location]
 auto_locate = true
 
 [osd]
-position = "top_right"
-hide_delay_ms = 2000
+background_opacity = 1.0
 
-[desktop_widgets]
-enabled = false
+# Google account sign-in lives in the keyring, per machine: sign in again in
+# Settings > Calendar on a new machine.
+[calendar]
+enabled = true
+refresh_minutes = 30
 
-# No fingerprint reader on the desktop.
-[lockscreen]
-fingerprint = false
+    [calendar.account.personal_google]
+    type = "google"
