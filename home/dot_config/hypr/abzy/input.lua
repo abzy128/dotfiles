@@ -10,6 +10,10 @@ hl.config({
         kb_rules = "",
         numlock_by_default = true,
         follow_mouse = 2,
+        -- No pointer acceleration, as on Windows with "Enhance pointer
+        -- precision" off. With the flat profile, sensitivity is a constant
+        -- speed multiplier.
+        accel_profile = "flat",
         sensitivity = -0.2,
         touchpad = {
             natural_scroll = true,

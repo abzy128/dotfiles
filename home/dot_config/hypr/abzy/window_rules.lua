@@ -52,6 +52,21 @@ hl.window_rule({
 	size = "600 160",
 })
 
+-- Steam's side windows float; in the scrolling layout they'd otherwise take a
+-- full-width column and look fullscreen. The main window stays tiled.
+hl.window_rule({
+	name = "steam friends list",
+	match = { class = "^(steam)$", title = "^(Friends List)$" },
+	float = true,
+	size = { 400, 800 },
+})
+hl.window_rule({
+	name = "steam settings",
+	match = { class = "^(steam)$", title = "^(Steam Settings)$" },
+	float = true,
+	center = true,
+})
+
 hl.window_rule({ match = { title = "^(Confirm to replace files)$" }, float = true })
 hl.window_rule({ match = { title = "^(File Operation Progress)$" }, float = true })
 hl.window_rule({ match = { class = "^(google-chrome)$", title = "^(Open File)$" }, float = true })

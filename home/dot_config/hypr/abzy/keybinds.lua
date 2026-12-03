@@ -70,17 +70,6 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"))
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(ipc .. "mic-mute"))
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness-up all 10"))
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down all 10"))
--- TODO: make it generic or move to host specific file
-hl.bind("XF86KbdBrightnessUp", hl.dsp.exec_cmd("brightnessctl -d asus::kbd_backlight s +1"))
-hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd("brightnessctl -d asus::kbd_backlight s 1-"))
-hl.bind("XF86Launch3", hl.dsp.exec_cmd("asusctl aura -n"))
-hl.bind(
-	"XF86Launch4",
-	hl.dsp.exec_cmd(
-		'asusctl profile -n && notify-send -r 57705 "Profile: $(asusctl profile --profile-get | grep -oP "is \\K.*")" -a asusctl'
-	)
-)
-hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd("~/.local/bin/toggleTouchpad"))
 
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd(ipc .. "media next"))
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd(ipc .. "media toggle"))
