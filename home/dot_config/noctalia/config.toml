@@ -1,0 +1,55 @@
+# Noctalia 5 shell config, translated by hand from the noctalia-shell 4
+# settings.json used on bts-n0298 (v5 can't import the v4 JSON). Only values
+# that differ from v5's defaults are here; `noctalia config export full` shows
+# the rest. Changes made in the Settings window go to
+# ~/.local/state/noctalia/settings.toml and override this file.
+
+[theme]
+source = "builtin"
+builtin = "Kanagawa"
+mode = "dark"
+
+[shell]
+avatar_path = "/home/abzy/Pictures/profile-picture.png"
+font_family = "Noto Sans"
+
+# v4's "simple" bar: full width on the top edge, square, slightly translucent.
+[bar.default]
+start = [ "workspaces", "caffeine", "launcher", "cpu", "temp", "ram", "active_window", "media" ]
+center = [ "clock_full" ]
+end = [ "keyboard_layout", "tray", "notifications", "battery", "volume", "brightness", "control-center" ]
+background_opacity = 0.93
+concave_edge_corners = false
+margin_ends = 0
+radius = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+radius_top_left = 0
+radius_top_right = 0
+
+[widget.clock_full]
+type = "clock"
+format = "{:%H:%M %a, %b %d}"
+
+[widget.active_window]
+max_length = 145.0
+
+[widget.media]
+max_length = 145.0
+
+[control_center.calendar]
+show_week_numbers = true
+
+[location]
+auto_locate = true
+
+[osd]
+position = "top_right"
+hide_delay_ms = 2000
+
+[desktop_widgets]
+enabled = false
+
+# No fingerprint reader on the desktop.
+[lockscreen]
+fingerprint = false
