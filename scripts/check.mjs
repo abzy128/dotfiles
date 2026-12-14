@@ -68,8 +68,8 @@ try {
       assert(tree['.aerospace.toml']);
       absent(tree, '.config/aerospace');
       assert(tree['.config/rex/init.lua']);
-      assert(tree['.config/omniwm/settings.toml']);
-      assert(tree['.config/omniwm/shell/shell.toml']);
+      assert(tree['.config/omniwm/settings.luau']);
+      assert(tree['.config/omniwm/shell/shell.luau']);
       absent(tree, '.config/omniwm/shell/default');
     } else {
       absent(tree, '.config/karabiner');

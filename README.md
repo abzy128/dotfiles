@@ -144,12 +144,13 @@ The macOS-only `rex` feature, enabled on `abzy-m5`, manages
 go-to-session-by-number action). Run `rex config reload` after applying.
 
 The macOS-only `omniwm` feature, enabled on `abzy-m5`, manages
-`~/.config/omniwm/settings.toml` and the shell profile
-`~/.config/omniwm/shell/shell.toml`. OmniWM rewrites `settings.toml` when
-settings change in the app, so it stays a plain file: capture app-side edits
-with `chezmoi re-add ~/.config/omniwm/settings.toml`. The bundled
-`shell/default/` tree, `omniwm.d.luau` and `.luaurc` are installed by OmniWM
-and stay unmanaged.
+`~/.config/omniwm/settings.luau` and the shell profile
+`~/.config/omniwm/shell/shell.luau` (OmniWM no longer reads the old TOML
+files). OmniWM rewrites `settings.luau` when settings change in the app, so it
+stays a plain file: capture app-side edits with
+`chezmoi re-add ~/.config/omniwm/settings.luau`. The type definitions
+`omniwm-config.d.luau` and `shell/omniwm.d.luau`, the bundled `shell/default/`
+tree and `.luaurc` are installed by OmniWM and stay unmanaged.
 
 Lazygit is enabled on all hosts. Edit the shared plain file at
 `home/dot_config/lazygit/config.yml`; macOS and Windows include that content
