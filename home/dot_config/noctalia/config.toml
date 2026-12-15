@@ -54,9 +54,10 @@ avatar_path = "/home/abzy/Pictures/profile-picture.png"
     [shell.screenshot]
     directory = "/home/abzy/Pictures/screenshots"
 
-# Noctalia owns idle: lock after 5 minutes, screens off after 10, or 30
-# seconds after going idle on the lock screen (Super+L included). Apps that
-# inhibit idle or the screensaver (video, games) suspend both.
+# Noctalia owns idle: lock after 14 minutes, screens off a minute after the
+# lock screen goes idle (Super+L included), so 15 minutes when unlocked. Each
+# action runs after its timeout plus the 10 s fade, hence 830/890/50. Apps
+# that inhibit idle or the screensaver (video, games) suspend both.
 # Declaring a behavior replaces Noctalia's defaults, and one without an
 # `action` is skipped with only a log warning, so keep `action` on each.
 [idle]
@@ -65,13 +66,13 @@ pre_action_fade_seconds = 10
     [idle.behavior.lock]
     enabled = true
     action = "lock"
-    timeout = 300.0
+    timeout = 830.0
 
     [idle.behavior.screen-off]
     enabled = true
     action = "screen_off"
-    timeout = 600.0
-    locked_timeout = 30.0
+    timeout = 890.0
+    locked_timeout = 50.0
 
 [hot_corners]
 enabled = true
