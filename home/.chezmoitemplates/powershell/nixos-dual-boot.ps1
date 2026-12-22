@@ -15,7 +15,7 @@ function Restart-NixOS {
 
     $guid = '{4a67b082-0a4c-41cf-b6c7-440b29bb8c4f}' # systemd-boot's vendor GUID
     $name = 'LoaderEntryOneShot'
-    $entry = 'nixos-generation-*'
+    $entry = 'nixos-*'
 
     if (-not ('AbzyDualBoot.Firmware' -as [type])) {
         Add-Type -Namespace AbzyDualBoot -Name Firmware -MemberDefinition @'
