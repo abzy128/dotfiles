@@ -131,10 +131,6 @@ installation automation.
 
 ## Editing and validation
 
-AeroSpace is managed only on `abzy-m5`, through the macOS-only `aerospace`
-feature. `home/dot_aerospace.toml` preserves the current configuration,
-including its `/opt/homebrew/bin/aerospace` and `/Users/abzy` paths.
-
 The macOS-only `karabiner` feature, enabled on `abzy-m5`, manages
 `~/.config/karabiner/karabiner.json`: Caps Lock acts as Hyper when held and
 Escape when tapped, with Fn/Control swapped. Automatic backups remain local and untracked.
@@ -143,14 +139,14 @@ The macOS-only `rex` feature, enabled on `abzy-m5`, manages
 `~/.config/rex/init.lua`: Rex key bindings (tabs, sessions, and a
 go-to-session-by-number action). Run `rex config reload` after applying.
 
-The macOS-only `omniwm` feature, enabled on `abzy-m5`, manages
-`~/.config/omniwm/settings.luau` and the shell profile
-`~/.config/omniwm/shell/shell.luau` (OmniWM no longer reads the old TOML
-files). OmniWM rewrites `settings.luau` when settings change in the app, so it
-stays a plain file: capture app-side edits with
-`chezmoi re-add ~/.config/omniwm/settings.luau`. The type definitions
-`omniwm-config.d.luau` and `shell/omniwm.d.luau`, the bundled `shell/default/`
-tree and `.luaurc` are installed by OmniWM and stay unmanaged.
+The macOS-only `spaceman` feature, enabled on `abzy-m5`, manages
+`~/Library/Application Support/Spaceman/config.toml` for the
+[Spaceman](https://github.com/anomalyco/spaceman) window manager. Spaceman
+edits that file when settings change in the app, so it stays a plain file:
+capture app-side edits with
+`chezmoi re-add ~/Library/Application\ Support/Spaceman/config.toml`. It reloads
+on its own after an apply. The other files in that directory are runtime state
+and stay unmanaged.
 
 Lazygit is enabled on all hosts. Edit the shared plain file at
 `home/dot_config/lazygit/config.yml`; macOS and Windows include that content
